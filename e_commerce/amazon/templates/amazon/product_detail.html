@@ -1,0 +1,42 @@
+{% extends 'amazon/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.title }} - MyShop{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row align-items-center">
+
+        <!-- Product Image -->
+        <div class="col-md-5 text-center">
+            <img src="{{ product.image.url }}" alt="{{ product.title }}" class="img-fluid rounded shadow-sm border"
+                style="max-height: 400px; object-fit: contain;">
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-7">
+            <h2 class="fw-bold">{{ product.title }}</h2>
+            <p class="text-muted">{{ product.description }}</p>
+            <h4 class="text-success mb-4">Price: ${{ product.price }}</h4>
+
+            <!-- Update / Delete (only for owner) -->
+            {% if object.owner == user %}
+            <div class="mb-3 d-flex gap-2">
+                <a class="btn btn-primary btn-sm" href="{% url 'amazon-product-update' object.id %}">
+                    ✏️ Update
+                </a>
+                <a class="btn btn-primary btn-sm" href="{% url 'amazon-product-update' object.id %}">
+                    🗑️ Delete
+                </a>
+            </div>
+            {% endif %}
+
+            <!-- Add to Cart -->
+            <a href="{% url 'amazon-add-to-cart' product.id %}"
+                class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow-sm" style="font-size: 1.1rem;">
+                🛒 Add to Cart
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

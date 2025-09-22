@@ -1,0 +1,73 @@
+/* Reset */
+body, h1, h2, h3, h4, p, ul, li, a { margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; }
+
+/* HEADER */
+.amazon-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #131921;
+    padding: 10px 20px;
+    color: white;
+}
+.amazon-header .nav-logo img {
+    height: 40px;
+}
+.amazon-header .nav-search input {
+    padding: 8px;
+    width: 300px;
+    border: none;
+}
+.amazon-header .nav-search button {
+    padding: 8px 12px;
+    background: #febd69;
+    border: none;
+    cursor: pointer;
+}
+.amazon-header .nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+.amazon-header .nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+.amazon-footer {
+    background: #232f3e;
+    color: white;
+    padding: 20px;
+}
+.amazon-footer .footer-top {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.amazon-footer .footer-top a {
+    color: white;
+    text-decoration: none;
+}
+.amazon-footer .footer-links {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+.amazon-footer .footer-links div h4 {
+    margin-bottom: 10px;
+}
+.amazon-footer .footer-links a {
+    display: block;
+    color: #ddd;
+    font-size: 14px;
+    margin-bottom: 6px;
+    text-decoration: none;
+}
+.amazon-footer .footer-links a:hover {
+    text-decoration: underline;
+}
+.amazon-footer .footer-bottom {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+}

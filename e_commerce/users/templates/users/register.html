@@ -1,0 +1,38 @@
+{% extends "amazon/base.html" %}
+{% block content %}
+<div class="content-section" style="max-width:300px;margin:40px auto;text-align:center;border:1px solid #ddd;padding:20px;">
+  <h2>Create account</h2>
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div style="color: green; margin-bottom: 10px;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" style="text-align:left;">
+    {% csrf_token %}
+    <fieldset class="form-group">
+      {{ form.as_p }}
+    </fieldset>
+    <button style="width:100%;background:#f0c14b;border:1px solid #a88734;padding:5px;margin-top:10px;">Create account</button>
+  </form>
+
+  <p style="margin-top:15px;">Have an account? <a href="{% url 'login' %}">Sign in</a></p>
+</div>
+
+<!-- Small CSS tweak for Amazon-like fields -->
+<style>
+  input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 5px;
+  }
+</style>
+{% endblock %}

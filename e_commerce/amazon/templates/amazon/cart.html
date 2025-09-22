@@ -1,0 +1,41 @@
+{% extends "amazon/base.html" %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+    <h1 style="text-align: center;">Your Cart</h1>
+
+    {% if cart_items %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr style="border-bottom: 2px solid #ddd;">
+                <th style="text-align: center; padding: 8px;">Product</th>
+                <th style="text-align: center; padding: 8px;">Quantity</th>
+                <th style="text-align: center; padding: 8px;">Price</th>
+                <th style="text-align: center; padding: 8px;">Total</th>
+                <th style="text-align:center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="text-align: centre; padding: 8px;">{{ item.item.title }}</td>
+                <td style="text-align: center; padding: 8px;">{{ item.quantity }}</td>
+                <td style="text-align: center; padding: 8px;">${{ item.item.price }}</td>
+                <td style="text-align: center; padding: 8px;">${{ item.item.total }}</td>
+                <td style="text-align:center;">
+            <a href="{% url 'amazon-remove-from-cart' item.id %}" 
+               style="color:white; background:red; padding:5px 10px; border-radius:4px; text-decoration:none;">
+                Remove
+            </a>
+        </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="text-align: right; margin-top: 20px;">Grand Total: ${{ total_price }}</h3>
+    {% else %}
+    <p style="text-align: center; margin-top: 20px;">Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock content %}
